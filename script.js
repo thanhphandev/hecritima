@@ -17,7 +17,7 @@ try {
     let skew = 0;
     lenis.on('scroll', ({ velocity }) => {
         skew = velocity * 0.15; // Adjust sensitivity
-        gsap.to('body', {
+        gsap.to('#app-content', {
             skewY: skew,
             duration: 0.2,
             ease: "power2.out",
@@ -75,7 +75,7 @@ if (ring) {
         e.preventDefault();
         const x = e.pageX - container.offsetLeft;
         const walk = (x - startX) * 0.5; // Rotation speed
-        rotation = scrollLeft - walk;
+        rotation = scrollLeft + walk;
         gsap.to(ring, {
             rotationY: rotation,
             duration: 0.5,
@@ -119,22 +119,19 @@ if (lightbox) {
             e.stopPropagation();
             lightboxImg.src = trigger.src;
 
-            // Force display flex first
-            lightbox.classList.remove('hidden');
-            lightbox.style.display = 'flex';
-
-            // Small delay for transition
-            requestAnimationFrame(() => {
-                lightbox.classList.add('lightbox-open');
-            });
+            // Show lightbox
+            lightbox.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            lightbox.classList.add('flex', 'opacity-100', 'pointer-events-auto');
         });
     });
 
     const closeLightbox = () => {
-        lightbox.classList.remove('lightbox-open');
+        lightbox.classList.remove('opacity-100', 'pointer-events-auto');
+        lightbox.classList.add('opacity-0', 'pointer-events-none');
+
         setTimeout(() => {
             lightbox.classList.add('hidden');
-            lightbox.style.display = ''; // Reset inline style
+            lightbox.classList.remove('flex');
         }, 300);
     };
 
