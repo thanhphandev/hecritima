@@ -454,3 +454,89 @@ if (summonBtn && modal && closeModal && modalContent) {
         });
     });
 }
+
+// --- Magical Cursor Trail ---
+const cursorColors = ['#d4af37', '#3ab09e']; // Gold & Emerald
+
+window.addEventListener('mousemove', (e) => {
+    // Limit particle creation rate for performance
+    if (Math.random() > 0.3) return;
+
+    const particle = document.createElement('div');
+    particle.classList.add('cursor-particle');
+    document.body.appendChild(particle);
+
+    const size = Math.random() * 5 + 2; // 2px to 7px
+    const color = cursorColors[Math.floor(Math.random() * cursorColors.length)];
+
+    gsap.set(particle, {
+        x: e.clientX,
+        y: e.clientY,
+        width: size,
+        height: size,
+        backgroundColor: color,
+        boxShadow: `0 0 ${size * 2}px ${color}`
+    });
+
+    gsap.to(particle, {
+        x: e.clientX + (Math.random() - 0.5) * 50,
+        y: e.clientY + (Math.random() - 0.5) * 50,
+        opacity: 0,
+        scale: 0,
+        duration: Math.random() * 0.5 + 0.5,
+        ease: "power1.out",
+        onComplete: () => particle.remove()
+    });
+});
+
+// --- Shockwave Click Effect ---
+window.addEventListener('click', (e) => {
+    const shockwave = document.createElement('div');
+    shockwave.classList.add('shockwave-ring');
+    document.body.appendChild(shockwave);
+
+    gsap.set(shockwave, {
+        left: e.clientX,
+        top: e.clientY,
+        width: 0,
+        height: 0,
+        opacity: 1,
+        borderWidth: '3px'
+    });
+
+    gsap.to(shockwave, {
+        width: 300,
+        height: 300,
+        opacity: 0,
+        borderWidth: '0px',
+        duration: 0.6,
+        ease: "power2.out",
+        onComplete: () => shockwave.remove()
+    });
+
+    // Create a second, smaller inner ring for extra detail
+    const innerWave = document.createElement('div');
+    innerWave.classList.add('shockwave-ring');
+    document.body.appendChild(innerWave);
+
+    gsap.set(innerWave, {
+        left: e.clientX,
+        top: e.clientY,
+        width: 0,
+        height: 0,
+        opacity: 0.8,
+        borderColor: '#3ab09e', // Emerald for inner ring
+        borderWidth: '2px'
+    });
+
+    gsap.to(innerWave, {
+        width: 150,
+        height: 150,
+        opacity: 0,
+        borderWidth: '0px',
+        duration: 0.4,
+        delay: 0.1, // Slight delay
+        ease: "power2.out",
+        onComplete: () => innerWave.remove()
+    });
+});
