@@ -34,61 +34,74 @@ try {
 } catch (e) {
     console.warn("Lenis not loaded, smooth scrolling disabled.", e);
 }
-const ring = document.querySelector('.carousel-ring');
-if (ring) {
-    let rotation = 0;
-    const items = document.querySelectorAll('.carousel-item');
-    const radius = 400; // Distance from center
 
-    // Position items in a circle
-    items.forEach((item, i) => {
-        const angle = (i / items.length) * 360;
-        item.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
-    });
+// --- Horizontal Parallax Gallery (Auto-Scroll) ---
+const galleryContainer = document.querySelector('.gallery-track-container');
+const galleryTrack = document.querySelector('.gallery-track');
 
-    // Mouse Interaction for Rotation
-    let isDown = false;
-    let startX;
-    let scrollLeft;
+if (galleryContainer && galleryTrack) {
+    // Clone items for infinite loop
+    const items = galleryTrack.innerHTML;
+    galleryTrack.innerHTML += items; // Duplicate once
 
-    const container = document.querySelector('.carousel-container');
+    const setupMarquee = () => {
+        const trackWidth = galleryTrack.scrollWidth;
+        const halfWidth = trackWidth / 2;
 
-    container.addEventListener('mousedown', (e) => {
-        isDown = true;
-        startX = e.pageX - container.offsetLeft;
-        scrollLeft = rotation;
-        container.style.cursor = 'grabbing';
-    });
+        // Reset position
+        gsap.set(galleryTrack, { x: 0 });
 
-    container.addEventListener('mouseleave', () => {
-        isDown = false;
-        container.style.cursor = 'grab';
-    });
-
-    container.addEventListener('mouseup', () => {
-        isDown = false;
-        container.style.cursor = 'grab';
-    });
-
-    container.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const x = e.pageX - container.offsetLeft;
-        const walk = (x - startX) * 0.5; // Rotation speed
-        rotation = scrollLeft + walk;
-        gsap.to(ring, {
-            rotationY: rotation,
-            duration: 0.5,
-            ease: "power2.out"
+        // Create infinite tween
+        const marquee = gsap.to(galleryTrack, {
+            x: -halfWidth,
+            duration: 40, // Adjust speed (seconds)
+            ease: "none",
+            repeat: -1,
+            overwrite: true
         });
-    });
 
-    // Auto-rotate slowly
-    gsap.to(ring, {
-        rotationY: "-=360",
-        duration: 50,
-        repeat: -1,
-        ease: "none"
+        // Pause on hover
+        galleryContainer.addEventListener('mouseenter', () => marquee.pause());
+        galleryContainer.addEventListener('mouseleave', () => marquee.play());
+
+        // Parallax Effect on Images
+        const cards = document.querySelectorAll('.gallery-card');
+        cards.forEach(card => {
+            const img = card.querySelector('.gallery-img');
+
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const xPercent = (x / rect.width - 0.5) * 20;
+                const yPercent = (y / rect.height - 0.5) * 20;
+
+                gsap.to(img, {
+                    x: xPercent,
+                    y: yPercent,
+                    scale: 1.1,
+                    duration: 0.5,
+                    ease: "power2.out"
+                });
+            });
+
+            card.addEventListener('mouseleave', () => {
+                gsap.to(img, {
+                    x: 0,
+                    y: 0,
+                    scale: 1.0,
+                    duration: 0.5,
+                    ease: "power2.out"
+                });
+            });
+        });
+    };
+
+    // Initialize
+    setupMarquee();
+    window.addEventListener('resize', () => {
+        setupMarquee();
     });
 }
 
@@ -101,11 +114,11 @@ const closeBtn = document.getElementById('lightbox-close');
 if (lightbox) {
     // Track drag state to prevent opening lightbox when dragging
     let isDragging = false;
-    const carouselContainer = document.querySelector('.carousel-container');
+    const galleryTrackContainer = document.querySelector('.gallery-track-container');
 
-    if (carouselContainer) {
-        carouselContainer.addEventListener('mousedown', () => isDragging = false);
-        carouselContainer.addEventListener('mousemove', () => isDragging = true);
+    if (galleryTrackContainer) {
+        galleryTrackContainer.addEventListener('mousedown', () => isDragging = false);
+        galleryTrackContainer.addEventListener('mousemove', () => isDragging = true);
     }
 
     triggers.forEach(trigger => {

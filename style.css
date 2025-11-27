@@ -76,17 +76,24 @@
     transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* 3D Carousel Utilities */
-.perspective-2000 {
-    perspective: 2000px;
+/* Horizontal Gallery */
+.gallery-track-container {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE 10+ */
 }
 
-.transform-style-3d {
+.gallery-track-container::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Webkit */
+}
+
+.gallery-card {
     transform-style: preserve-3d;
+    will-change: transform;
 }
 
-.carousel-ring {
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+.gallery-img {
+    will-change: transform;
 }
 
 /* Lightbox Animation */
