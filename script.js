@@ -401,6 +401,32 @@ tiltElements.forEach(el => {
     });
 });
 
+// Fusion Section Animation
+const fusionSection = document.getElementById('fusion');
+if (fusionSection) {
+    const fusionTl = gsap.timeline({
+        scrollTrigger: {
+            trigger: fusionSection,
+            start: "top 70%",
+        }
+    });
+
+    fusionTl.from("#fusion h2, #fusion p", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.2,
+        ease: "power3.out"
+    })
+        .from(".fusion-card", {
+            y: 100,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.3,
+            ease: "back.out(1.2)"
+        }, "-=0.5");
+}
+
 // --- Summon Modal ---
 const summonBtn = document.getElementById('summon-btn');
 const modal = document.getElementById('summon-modal');
