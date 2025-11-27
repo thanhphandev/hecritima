@@ -1,0 +1,91 @@
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #051a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3ab09e;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2d8a7c;
+}
+
+/* Glow Text */
+.glow-text {
+    text-shadow: 0 0 10px rgba(58, 176, 158, 0.5), 0 0 20px rgba(58, 176, 158, 0.3);
+}
+
+/* 3D Tilt */
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.tilt-element {
+    transition: transform 0.1s ease-out;
+}
+
+/* Animations */
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-slow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
+
+.animate-spin-reverse {
+    animation: spin-reverse 6s linear infinite;
+}
+
+/* Dragon Float - Heavier feel */
+@keyframes float-heavy {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.dragon-float {
+    animation: float-heavy 8s ease-in-out infinite;
+}
+
+/* Gallery Reveal */
+.gallery-item {
+    clip-path: inset(0 0 0 0 round 16px);
+    transition: clip-path 0.5s ease;
+}
+
+/* Magnetic Button */
+.magnetic-btn {
+    display: inline-block;
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Text Shadow for readability */
+.text-shadow-sm {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Utility */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
